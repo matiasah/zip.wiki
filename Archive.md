@@ -59,6 +59,7 @@ local newDisk = newArchive:load("another_existing_zip.zip")
 | Folder | Path to the folder where you want to obtain files from |
 
 Description: Gets all entries in a folder.<br>
+Returns: A table containing a list of entries.<br>
 Usage:
 ```lua
 local newArchive = Archive:read("my_existing_zip.zip")
@@ -72,6 +73,7 @@ local entries = newArchive:GetFolderEntries("") -- root folder
 | Path  | Path to the file |
 
 Description: Get a file object inside the archive, by it's path.<br>
+Returns: A file entry.<br>
 Usage:
 ```lua
 local newArchive = Archive:read("my_existing_zip.zip")
@@ -86,4 +88,47 @@ if newFile then
 		newFile:close()
 	end
 end
+```
+---
+<i>function</i> iterator = [[Archive]]:<b>GetDiskIterator</b>()<br>
+Description: Iterate over all the archive's disks.<br>
+Returns: A iterator function.<br>
+Usage:
+```lua
+local newArchive = Archive:read("my_existing_zip.zip") -- load the first disk
+local newDisk1 = Archive:load("additional_disk_1.zip")
+local newDisk2 = Archive:load("additional_disk_2.zip")
+
+for Index, Archive in newArchive:GetDiskIterator() do
+	-- Do something
+end
+```
+---
+<i>number</i> index = [[Archive]]:<b>AddDisk</b>([[Disk]] DiskObj)<br>
+
+| Field | Description |
+| ----- | ----------- |
+| DiskObj | The [[Disk]] object to be added to the archive.
+
+Description: Adds a disk to the archive.
+Returns: The number of the disk that was added to the archive.
+Usage:
+```lua
+local newArchive = Archive:new()
+local newDisk = Disk:new()
+local diskNumber = newArchive:AddDisk( newDisk )
+```
+---
+[[Disk]] DiskObj = [[Archive]]:<b>RemoveDisk</b>(<i>number</i> Index)<br>
+
+| Field | Description |
+| ----- | ----------- |
+| Index | The index (aka number) of the disk |
+
+Description: Removes a disk from the archive.<br>
+Returns: The removed disk.<br>
+Usage:
+```lua
+local newArchive = Archive:read("my_existing_zip.zip")
+local removedDisk = newArchive:RemoveDisk(0)
 ```
