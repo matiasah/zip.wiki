@@ -96,3 +96,26 @@ if entry then
 	end
 end
 ```
+---
+[[Disk]]:<b>PutEntry</b>([[File]] Entry)<br>
+
+| Field | Description |
+| ----- | ----------- |
+| Entry | The entry object |
+
+Description: Adds a entry to the disk.
+Usage:
+```lua
+local newDisk = Disk:new()
+local newFile = File:new()
+
+-- The new file will be hashed by it's path (main.lua)
+newFile:SetPath("main.lua")
+
+newFile:open()
+newFile:write("print('Hello world!')")
+newFile:close()
+
+-- Put the entry to the disk
+newDisk:PutEntry(newFile)
+```
