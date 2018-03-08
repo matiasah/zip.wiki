@@ -51,3 +51,39 @@ Usage:
 local newArchive = Archive:read("my_existing_zip.zip")
 local newDisk = newArchive:load("another_existing_zip.zip")
 ```
+---
+<i>table</i> entries = [[Archive]]:<b>GetFolderEntries</b>(<i>String</i> Folder)<br>
+
+| Field  | Description |
+| ------ | ----------- |
+| Folder | Path to the folder where you want to obtain files from |
+
+Description: Gets all entries in a folder.<br>
+Usage:
+```lua
+local newArchive = Archive:read("my_existing_zip.zip")
+local entries = newArchive:GetFolderEntries("") -- root folder
+```
+---
+[[File]] entry = [[Archive]]:<b>GetEntry</b>(<i>String</i> Path)<br>
+
+| Field | Description |
+| ----- | ----------- |
+| Path  | Path to the file |
+
+Description: Get a file object inside the archive, by it's path.<br>
+Usage:
+```lua
+local newArchive = Archive:read("my_existing_zip.zip")
+local newFile = Archive:GetEntry("main.lua")
+
+-- Validate if the file exists
+if newFile then
+	-- Open the file for reading and writing
+	if newFile:open() then
+		-- Do something
+		-- Close the file
+		newFile:close()
+	end
+end
+```
