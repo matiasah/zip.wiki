@@ -146,3 +146,12 @@ Usage:
 local newArchive = Archive:read("my_existing_zip.zip")
 local disk = newArchive:GetDisk(0)
 ```
+---
+<i>number</i> numberOfEntries = [[Archive]]:<b>GetNumberOfEntries</b>()<br>
+Description: Gets the number of present entries in the archive (from all the disks).<br>
+Returns: The number of entries in the zip archive.<br>
+Usage:
+```lua
+local newArchive = Archive:read("my_existing_zip.zip")
+local numberOfEntries = newArchive:GetNumberOfEntries()
+```
