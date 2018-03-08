@@ -10,3 +10,28 @@ Hello, this is my ZIP library for löve. It uses the MIT license so you can use 
 * [[Archive]]
 * [[Disk]]
 * [[File]]
+
+# Demo
+This short demo creates a zip file with a file named 'main.lua' which contains 'print('Hello world!')', and saves the zip file with the name 'test.zip'.
+```lua
+local zip = require("zip")
+local File = require("zip.File")
+local Archive = require("zip.Archive")
+local Disk = require("zip.Disk")
+
+local newArchive = Archive:new()
+local newDisk = Disk:new()
+
+newArchive:AddDisk( newDisk )
+
+local newFile = File:new()
+
+newFile:SetPath("main.lua")
+newFile:open()
+newFile:write("print('Hello world!')")
+newFile:close()
+
+newDisk:PutEntry( newFile )
+
+newArchive:write("test.zip")
+```
