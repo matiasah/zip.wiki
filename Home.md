@@ -7,6 +7,6 @@ Hello, this is my ZIP library for löve. It uses the MIT license so you can use 
 * Archive with multiple disks (zip entries)
 
 # Classes
-[[Archive]]
-[[Disk]]
-[[File]]
+* [[Archive]]
+* [[Disk]]
+* [[File]]
