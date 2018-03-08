@@ -63,3 +63,36 @@ print( newDisk:GetNumber() ) -- should print zero
 <i>function</i> iterator = [[Disk]]:<b>GetEntryIterator</b>()<br>
 Description: Iterate over all the disk's entries.<br>
 Returns: The iterator function.<br>
+Usage:
+```lua
+local newArchive = Archive:read("my_existing_zip.zip")
+local newDisk = newArchive:GetDisk(0)
+
+for Index, Entry in newDisk:GetEntryIterator() do
+	-- Do something
+end
+```
+---
+[[File]] entry = [[Disk]]:<b>GetEntry</b>(<i>String</i> Path)<br>
+
+| Field | Description |
+| ----- | ----------- |
+| Path | Path to the entry |
+
+Description: Gets a disk's entry.<br>
+Returns: The disk's entry as a [[File]] object.
+Usage:
+```lua
+local newDisk = Disk:read("my_existing_zip.zip")
+local entry = newDisk:GetEntry("main.lua")
+
+-- Validate that the file exists
+if entry then
+	-- Open the file for writing/reading
+	if entry:open() then
+		-- Do something with the file
+		-- Close the file
+		entry:close()
+	end
+end
+```
