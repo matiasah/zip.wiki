@@ -1,3 +1,6 @@
+# Class Description
+This class can hold multiple disks (zip archives) and work as a single zip archive.<br>
+
 # Importing
 ```lua
 local zip = require("zip")
@@ -42,6 +45,7 @@ newArchive:write("output.zip")
 | Handle | Path to file or love File object destination to load from |
 
 Description: Loads a .zip file contents into a existing archive, but in separate disks.<br>
+Returns: The new loaded disk from a .zip file.<br>
 Usage:
 ```lua
 local newArchive = Archive:read("my_existing_zip.zip")
