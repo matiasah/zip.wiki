@@ -119,3 +119,64 @@ newFile:close()
 -- Put the entry to the disk
 newDisk:PutEntry(newFile)
 ```
+---
+[[File]] Entry = [[Disk]]:<b>RemoveEntry</b>(<i>String</i> Path)<br>
+
+| Field | Description |
+| ----- | ----------- |
+| Path | Path to the entry |
+
+Description: Removes a file entry from the disk.<br>
+Returns: The removed entry.<br>
+Usage:
+```lua
+local newDisk = Disk:read("my_existing_zip.zip")
+local removedFile = newDisk:RemoveEntry("main.lua")
+```
+---
+[[Disk]]:<b>SetComment</b>(<i>String</i> Comment)<br>
+
+| Field | Description |
+| ----- | ----------- |
+| Comment | The comment to be set |
+
+Description: Sets a comment on the disk.<br>
+Usage:
+```lua
+local newDisk = Disk:new()
+
+newDisk:SetComment("My disk's comment")
+```
+---
+<i>String</i> Comment = [[Disk]]:<b>GetComment</b>()<br>
+Description: Get the comment from a disk.<br>
+Usage:
+```
+local newDisk = Disk:read("my_existing_zip.zip")
+
+print( newDisk:GetComment() )
+```
+---
+[[Archive]] archive = [[Disk]]:<b>GetArchive</b>()<br>
+Description: Get the archive from which disk belongs to.<br>
+Usage:
+```lua
+local newArchive = Archive:read("my_existing_zip.zip")
+local newDisk = newArchive:GetDisk(0)
+
+print( newDisk:GetArchive() ) -- should print something
+```
+```lua
+local newDisk = Disk:read("my_existing_zip.zip")
+
+print( newDisk:GetArchive() ) -- should print nil
+```
+---
+<i>number</i> entries = [[Disk]]:<b>GetNumberOfEntries</b>()<br>
+Description: Get the number of entries present on this disk.<br>
+Usage:
+```lua
+local newDisk = Disk:read("my_existing_zip.zip")
+
+print( newDisk:GetNumberOfEntries() )
+```
