@@ -12,6 +12,12 @@ local newArchive = Archive:read("file_name_here.zip")
 
 # Methods
 Archive:<b>write</b>(<i>String|File</i> Handle, <i>Number</i> DiskIndex=1)<br>
+
+| Field  | Description |
+| ------ | ----------- |
+| Handle | Path to file or love File object destination to write to |
+| DiskIndex | Index of the disk whose data is going to be written |
+
 Description: Writes a archive's disk into a file.<br>
 Usage:
 ```lua
