@@ -132,3 +132,17 @@ Usage:
 local newArchive = Archive:read("my_existing_zip.zip")
 local removedDisk = newArchive:RemoveDisk(0)
 ```
+---
+[[Disk]] DiskObj = [[Archive]]:<b>GetDisk</b>(<i>number</i> Index)<br>
+
+| Field | Description |
+| ----- | ----------- |
+| Index | The index (aka number) of the disk |
+
+Description: Gets a disk from the archive.<br>
+Returns: The obtained disk.<br>
+Usage:
+```lua
+local newArchive = Archive:read("my_existing_zip.zip")
+local disk = newArchive:GetDisk(0)
+```
