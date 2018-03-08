@@ -1,5 +1,5 @@
 # Class Description
-This class can hold multiple disks (zip archives) and work as a single zip archive.<br>
+This class can hold multiple [[Disk]]s (zip archives) and work as a single zip archive.<br>
 
 # Importing
 ```lua
