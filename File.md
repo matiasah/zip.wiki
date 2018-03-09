@@ -27,6 +27,7 @@ local newFile = File:new()
 
 newFile:SetPath("path/to/my/file.lua")
 ```
+
 ---
 <i>String</i> Path = [[File]]:<b>GetPath</b>()<br>
 Description: Gets the path of a file object.<br>
@@ -38,6 +39,7 @@ local file = newDisk:GetEntry("main.lua")
 
 print( file:GetPath() ) -- Should print 'main.lua'
 ```
+
 ---
 <i>String</i> Name = [[File]]:<b>GetName</b>()<br>
 Description: Gets the name of a file object.<br>
@@ -49,6 +51,7 @@ local file = newDisk:GetEntry("path/to/folder/main.lua")
 
 print( file:GetName() ) -- Should print 'main.lua'
 ```
+
 ---
 <i>String</i> Source = [[File]]:<b>GetSource</b>()<br>
 Description: Gets the source of a file object.<br>
@@ -60,6 +63,7 @@ local file = newDisk:GetEntry("path/to/folder/main.lua")
 
 print( file:GetSource() ) -- Should print 'path/to/folder'
 ```
+
 ---
 [[File]]:<b>SetComment</b>(<i>String</i> Comment)<br>
 
@@ -75,6 +79,7 @@ local newFile = File:new()
 newFile:SetPath("main.lua") -- Never forget to set the file path
 newFile:SetComment("Some comment goes here") -- Set the file's comment
 ```
+
 ---
 <i>String</i> Comment = [[File]]:<b>GetComment</b>()<br>
 Description: Gets the current comment of a file object.<br>
@@ -85,6 +90,7 @@ local file = newDisk:GetEntry("main.lua")
 
 print( file:GetComment() ) -- Should print file's comment if it has one
 ```
+
 ---
 <i>boolean</i> success, <i>string</i> error = [[File]]:<b>open</b>()<br>
 Description: Opens the file for reading and writing.<br>
@@ -99,6 +105,7 @@ if newFile:open() then
 	-- Do something
 end
 ```
+
 ---
 <i>boolean</i> success, <i>string</i> error = [[File]]:<b>close</b>()<br>
 Description: Compresses and closes a opened file.<br>
@@ -118,25 +125,31 @@ end
 ```
 ---
 [[File]]:<b>flush</b>()<br>
-Description: Flush the file contents.<br>
+Description: Flush the file contents.
+
 ---
 <i>String</i> Name = [[File]]:<b>getFilename</b>()<br>
 Description: Gets the name of a file.<br>
 Returns: The name of the file.<br>
+
 ---
 <i>String</i> mode = [[File]]:<b>getMode</b>()<br>
 Description: Gets the mode of a file.<br>
 Returns: "rw" if the file is opened, "c" if it's closed.<br>
+
 ---
 <i>number</i> size = [[File]]:<b>getSize</b>()<br>
 Description: Gets the size of a file.<br>
 Returns: The size of the file.<br>
+
 ---
 <i>boolean</i> eof = [[File]]:<b>isEOF</b>()<br>
 Description: Tells if the file reached it's end.<br>
 Returns: True if it reached it's end, otherwise false.<br>
+
 ---
 <i>function</i> iterator = [[File]]:<b>lines</b>()<br>
+
 Description: Iterates over a file's lines.<br>
 Returns: A iterator function.<br>
 Usage:
@@ -152,6 +165,7 @@ if file:open() then
 	end
 end
 ```
+
 ---
 <i>String</i> data = [[File]]:<b>read</b>(<i>Number|String</i> Size)<br>
 
@@ -161,13 +175,16 @@ end
 
 Description: Reads data from a file.<br>
 Returns: The data read from the file.<br>
+
 ---
 [[File]]:<b>seek</b>(<i>number</i> Position)<br>
 Description: Seeks the position of the file to a point.<br>
+
 ---
 <i>number</i> Position = [[File]]:<b>tell</b>()<br>
 Description: Gets the current position on the file.<br>
 Returns: The position on the file.<br>
+
 ---
 [[File]]:<b>write</b>(<i>String</i> Data)<br>
 
