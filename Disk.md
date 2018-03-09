@@ -32,6 +32,7 @@ local newDisk = newArchive:GetDisk(0)
 
 newDisk:write("my_existing_zip_copy.zip")
 ```
+
 ---
 <i>table</i> entries = [[Disk]]:<b>GetFolderEntries</b>(<i>String</i> Source)<br>
 
@@ -48,6 +49,7 @@ local newDisk = newArchive:GetDisk(0)
 
 newDisk:GetFolderEntries("") -- Get all files/directories on the root folder
 ```
+
 ---
 <i>number</i> index = [[Disk]]:<b>GetNumber</b>()<br>
 Description: Get the number of the disk.<br>
@@ -59,6 +61,7 @@ local newDisk = newArchive:GetDisk(0)
 
 print( newDisk:GetNumber() ) -- should print zero
 ```
+
 ---
 <i>function</i> iterator = [[Disk]]:<b>GetEntryIterator</b>()<br>
 Description: Iterate over all the disk's entries.<br>
@@ -72,6 +75,7 @@ for Index, Entry in newDisk:GetEntryIterator() do
 	-- Do something
 end
 ```
+
 ---
 [[File]] entry = [[Disk]]:<b>GetEntry</b>(<i>String</i> Path)<br>
 
@@ -96,6 +100,7 @@ if entry then
 	end
 end
 ```
+
 ---
 [[Disk]]:<b>PutEntry</b>([[File]] Entry)<br>
 
@@ -119,6 +124,7 @@ newFile:close()
 -- Put the entry to the disk
 newDisk:PutEntry(newFile)
 ```
+
 ---
 [[File]] Entry = [[Disk]]:<b>RemoveEntry</b>(<i>String</i> Path)<br>
 
@@ -133,6 +139,7 @@ Usage:
 local newDisk = Disk:read("my_existing_zip.zip")
 local removedFile = newDisk:RemoveEntry("main.lua")
 ```
+
 ---
 [[Disk]]:<b>SetComment</b>(<i>String</i> Comment)<br>
 
@@ -147,6 +154,7 @@ local newDisk = Disk:new()
 
 newDisk:SetComment("My disk's comment")
 ```
+
 ---
 <i>String</i> Comment = [[Disk]]:<b>GetComment</b>()<br>
 Description: Get the comment from a disk.<br>
@@ -156,6 +164,7 @@ local newDisk = Disk:read("my_existing_zip.zip")
 
 print( newDisk:GetComment() )
 ```
+
 ---
 [[Archive]] archive = [[Disk]]:<b>GetArchive</b>()<br>
 Description: Get the archive from which disk belongs to.<br>
@@ -171,6 +180,7 @@ local newDisk = Disk:read("my_existing_zip.zip")
 
 print( newDisk:GetArchive() ) -- should print nil
 ```
+
 ---
 <i>number</i> entries = [[Disk]]:<b>GetNumberOfEntries</b>()<br>
 Description: Get the number of entries present on this disk.<br>
