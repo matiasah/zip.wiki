@@ -37,6 +37,7 @@ existingEntry:close()
 
 newArchive:write("output.zip")
 ```
+
 ---
 [[Disk]] newDisk = [[Archive]]:<b>load</b>(<i>String|File</i> Handle)<br>
 
@@ -51,6 +52,7 @@ Usage:
 local newArchive = Archive:read("my_existing_zip.zip")
 local newDisk = newArchive:load("another_existing_zip.zip")
 ```
+
 ---
 <i>table</i> entries = [[Archive]]:<b>GetFolderEntries</b>(<i>String</i> Folder)<br>
 
@@ -65,6 +67,7 @@ Usage:
 local newArchive = Archive:read("my_existing_zip.zip")
 local entries = newArchive:GetFolderEntries("") -- root folder
 ```
+
 ---
 [[File]] entry = [[Archive]]:<b>GetEntry</b>(<i>String</i> Path)<br>
 
@@ -89,6 +92,7 @@ if newFile then
 	end
 end
 ```
+
 ---
 <i>function</i> iterator = [[Archive]]:<b>GetDiskIterator</b>()<br>
 Description: Iterate over all the archive's disks.<br>
@@ -103,6 +107,7 @@ for Index, Archive in newArchive:GetDiskIterator() do
 	-- Do something
 end
 ```
+
 ---
 <i>number</i> index = [[Archive]]:<b>AddDisk</b>([[Disk]] DiskObj)<br>
 
@@ -118,6 +123,7 @@ local newArchive = Archive:new()
 local newDisk = Disk:new()
 local diskNumber = newArchive:AddDisk( newDisk )
 ```
+
 ---
 [[Disk]] DiskObj = [[Archive]]:<b>RemoveDisk</b>(<i>number</i> Index)<br>
 
@@ -132,6 +138,7 @@ Usage:
 local newArchive = Archive:read("my_existing_zip.zip")
 local removedDisk = newArchive:RemoveDisk(0)
 ```
+
 ---
 [[Disk]] DiskObj = [[Archive]]:<b>GetDisk</b>(<i>number</i> Index)<br>
 
@@ -146,6 +153,7 @@ Usage:
 local newArchive = Archive:read("my_existing_zip.zip")
 local disk = newArchive:GetDisk(0)
 ```
+
 ---
 <i>number</i> numberOfEntries = [[Archive]]:<b>GetNumberOfEntries</b>()<br>
 Description: Gets the number of present entries in the archive (from all the disks).<br>
