@@ -12,6 +12,9 @@ Hello, this is my ZIP library for löve. It uses the MIT license so you can use 
 * [[Disk]]
 * [[File]]
 
+# Class Diagram
+* [[Class Diagram]]
+
 # Demo
 This short demo creates a zip file with a file named 'main.lua' which contains 'print('Hello world!')', and saves the zip file with the name 'test.zip'.
 ```lua
